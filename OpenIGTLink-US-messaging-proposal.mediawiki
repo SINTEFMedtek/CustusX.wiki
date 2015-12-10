@@ -63,7 +63,7 @@ The following must be controllable:
 * stream on/off for each stream
 * probe sector shape for each stream.
 
-=== Status message format ===
+=== Status message format, suggested implementation ===
 The status can be organized as a xml document, and can thus be embedded into any text field in any message. XML also provides an easy system for optional and extension parameters.
 Each DOM-element can contain a reserved extension element. Here custom properties can be added without interfering with the required/optional properties.
 
