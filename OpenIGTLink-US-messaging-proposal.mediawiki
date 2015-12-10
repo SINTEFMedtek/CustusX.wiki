@@ -1,9 +1,5 @@
 This page is part of [http://wiki.na-mic.org/Wiki/index.php/2016_Winter_Project_Week:TrackedUltrasoundStandardization].
 
-=== Status message format ===
-The status can be organized as a xml document, and can thus be embedded into any text field in any message. XML also provides an easy system for optional and extension parameters.
-Each DOM-element can contain a reserved extension element. Here custom properties can be added without interfering with the required/optional properties.
-
 === Complete description of all properties for an ultrasound server: ===
 The following are properties for a server residing on an ultrasound scanner. The structure is given in pseudocode, but the intended format is XML. 
 
@@ -58,4 +54,30 @@ Properties:
 *** averaging window
 ** extension parameters (same as optional, but user-defined, nonstandard)
 
+=== Setting the scanner state ===
+The scanner can be controlled by sending a state from client to server on a format similar to the one given in the properties section. This requires that the client know the value range, e.g. the available probes in order to set a probe.
 
+The following must be controllable:
+* current probe
+* current application
+* stream on/off for each stream
+* probe sector shape for each stream.
+
+=== Status message format ===
+The status can be organized as a xml document, and can thus be embedded into any text field in any message. XML also provides an easy system for optional and extension parameters.
+Each DOM-element can contain a reserved extension element. Here custom properties can be added without interfering with the required/optional properties.
+
+The existing STATUS message can be reused for this purpose, or a new similar message can be defined.
+
+* GET_STATUS {no device_id}: Scanner return STATUS{scanner_id}
+* STATUS{scanner_id}: A status for the entire scanner, with a XML doc containing only root items (application, available probes, streams, current probe, streams.
+* STT/STP_STATUS{scanner_id}: start/stop streaming of scanner status. Status is only sent when changed.
+
+* GET_STATUS {probe_id}: Scanner return STATUS{probe_id}
+* STATUS{probe_id}: A status for the given probe, with a XML doc containing properties for this probe only.
+* STT/STP_STATUS{probe_id}: start/stop streaming of probe status. Status is only sent when changed.
+
+
+=== Choices ===
+* Not added: Available range for all settable properties. Not easy to query on scanners, overkill.
+* Not added: General catch-all geometry description for sector. The proposal catches all normal cases, while the Mask Stream provides an exact description of other cases.
