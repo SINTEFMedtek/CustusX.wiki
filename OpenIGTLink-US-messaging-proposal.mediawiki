@@ -29,12 +29,11 @@ Properties:
 ** US_R1 (Scalar)
 ** US_RF (Scalar)
 ** US_IQ (Complex)
-* Probe: {device_id}
+* Probe: {device_id_0} (one probe entry for each probe)
 ** probe parameters: Name, Center freq, focus pt, pitch, geometry model..?, 
-
-* Stream: <stream_name0>
-** Image components: {RGB, Gray, Complex, Scalar}. If Scalar, a color table might be available (in a separate field)
-** Probe sector: (handles most cases, mask handles the rest)
+* Stream: {device_id} (one stream entry for each stream)
+** Image Format: {RGB, Gray, Complex, Scalar}. If Scalar, a color table might be available (in a separate field)
+** Probe sector: (A description handling 2D/3D sector/curvilinear/linear probes. Handles most cases, mask handles the rest. TODO: add figure. )
 *** origin
 *** depth start
 *** depth stop
@@ -46,14 +45,17 @@ Properties:
 **** width{angle/width}
 **** type{linear, sector}
 **** tilt
-** exact: bool. If false, must use Mask stream to get exact geometry
-mask: a device_id that can be used to GET a IMAGE containing a mask describing the sector.
-Color table??? (new message)
-** Is given, points to a device_id that can be used to GET a COLORT, can be applied on scalar image values.
-optional parameters
-name-value pairs, specified by description and value def (unit etc)
-e.g.: frequency, harmonic y/n, focus points (array), pitch, nyquist velocity, packet size, averaging windows
-extension parameters
-same as optional, but user-defined, nonstandard
+*** exact: bool. If false, must use Mask stream to get exact geometry
+*** mask: a device_id that can be used to GET an IMAGE containing a mask describing the sector.
+** Color table??? (new message) If given, points to a device_id that can be used to GET a COLORT, can be applied on scalar image values.
+** optional parameters (name-value pairs, specified by description and value def (unit etc)) e.g.: )
+*** frequency
+*** harmonic y/n
+*** focus points (array)
+*** pitch
+*** nyquist velocity
+*** packet size
+*** averaging windows
+** extension parameters (same as optional, but user-defined, nonstandard)
 
 
