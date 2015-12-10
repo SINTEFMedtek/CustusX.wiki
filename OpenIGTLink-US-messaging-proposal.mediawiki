@@ -33,29 +33,29 @@ Properties:
 ** probe parameters: Name, Center freq, focus pt, pitch, geometry model..?, 
 * '''Stream''': {device_id} (one stream entry for each stream)
 ** Image Format: {RGB, Gray, Complex, Scalar}. If Scalar, a color table might be available (in a separate field)
-** Probe sector: (A description handling 2D/3D sector/curvilinear/linear probes. Handles most cases, mask handles the rest. TODO: add figure. )
-*** origin
-*** depth start
-*** depth stop
-*** azimuth
-**** type{linear, sector}
+** '''Probe sector''': (A description handling 2D/3D sector/curvilinear/linear probes. Handles most cases, mask handles the rest. TODO: add figure. )
+*** origin {x,y} (position of sector arc center in image space)
+*** depth start (start offset from origin)
+*** depth stop (end offset from origin)
+*** azimuth (shape in the azimuth plane)
+**** type{linear, sector} 
 **** width{angle/width}
-**** tilt
-*** elevation
+**** tilt {angle, optional}
+*** elevation (shape in the elevation plane, optional, NA for 2D probes)
 **** width{angle/width}
 **** type{linear, sector}
-**** tilt
+**** tilt {angle, optional}
 *** exact: bool. If false, must use Mask stream to get exact geometry
-*** mask: a device_id that can be used to GET an IMAGE containing a mask describing the sector.
-** Color table??? (new message) If given, points to a device_id that can be used to GET a COLORT, can be applied on scalar image values.
-** optional parameters (name-value pairs, specified by description and value def (unit etc)) e.g.: )
+*** mask {device_id, optional}: a device_id that can be used to GET an IMAGE containing a mask describing the sector.
+** Color table {device_id, optional} If given, points to a device_id that can be used to GET a COLORT, can be applied on scalar image values.
+** optional parameters (name-value pairs, specified by description and value def (unit etc) examples given)
 *** frequency
-*** harmonic y/n
-*** focus points (array)
+*** harmonic {y/n}
+*** focus points {array}
 *** pitch
 *** nyquist velocity
 *** packet size
-*** averaging windows
+*** averaging window
 ** extension parameters (same as optional, but user-defined, nonstandard)
 
 
