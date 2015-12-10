@@ -67,15 +67,21 @@ The following must be controllable:
 The status can be organized as a xml document, and can thus be embedded into any text field in any message. XML also provides an easy system for optional and extension parameters.
 Each DOM-element can contain a reserved extension element. Here custom properties can be added without interfering with the required/optional properties.
 
-The existing STATUS message can be reused for this purpose, or a new similar message can be defined.
+The existing STATUS message can be reused for this purpose, or a new similar message can be defined. Status messages are defined for the scanner as a whole, and for each specific stream.
 
-* GET_STATUS {no device_id}: Scanner return STATUS{scanner_id}
-* STATUS{scanner_id}: A status for the entire scanner, with a XML doc containing only root items (application, available probes, streams, current probe, streams.
-* STT/STP_STATUS{scanner_id}: start/stop streaming of scanner status. Status is only sent when changed.
+* GET_STATUS {no device_id} [CLI->SVR]: Request scanner to return STATUS{scanner_id}.
+* STATUS{scanner_id} [SVR->CLI]: A status for the entire scanner, with a XML doc containing only root items (application, available probes, streams, current probe, streams.
+* STT/STP_STATUS{scanner_id} [CLI->SVR]: start/stop streaming of scanner status. Status is only sent when changed.
+* RTS_STATUS{scanner_id} [SVR->CLI]: reply when start/stop called
 
-* GET_STATUS {probe_id}: Scanner return STATUS{probe_id}
-* STATUS{probe_id}: A status for the given probe, with a XML doc containing properties for this probe only.
-* STT/STP_STATUS{probe_id}: start/stop streaming of probe status. Status is only sent when changed.
+* GET_STATUS {no stream_id} [CLI->SVR]: Request scanner to return STATUS{stream_id}.
+* STATUS{stream_id} [SVR->CLI]: A status for the stream, with a XML doc containing properties for this stream only.
+* STT/STP_STATUS{stream_id} [CLI->SVR]: start/stop streaming of stream status. Status is only sent when changed.
+* RTS_STATUS{stream_id} [SVR->CLI]: reply when start/stop called
+
+* IMAGE{stream_id} [SVR->CLI]: An image from the given stream, corresponding to the status given in STATUS{stream_id}.
+* STT/STP_IMAGE{stream_id} [CLI->SVR]: start/stop image streaming.
+* RTS_IMAGE{stream_id} [SVR->CLI]: reply when start/stop called
 
 
 === Choices ===
