@@ -1,5 +1,7 @@
 This page is part of [http://wiki.na-mic.org/Wiki/index.php/2016_Winter_Project_Week:TrackedUltrasoundStandardization].
 
+The work is based on experience working mainly with Ultrasonix and GE scanners. Another igtl message used by CustusX can be found [https://github.com/SINTEFMedtek/CustusX/blob/master/source/resource/OpenIGTLinkUtilities/cxIGTLinkUSStatusMessage.h here]. It contains the minimal information required to work with 2D probes, with no control (only status).
+
 === Complete description of all properties for an ultrasound server: ===
 The following are properties for a server residing on an ultrasound scanner. The structure is given in pseudocode, but the intended format is XML. 
 
