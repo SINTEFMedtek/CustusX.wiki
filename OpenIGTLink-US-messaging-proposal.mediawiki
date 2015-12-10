@@ -73,30 +73,30 @@ The syntax for the message descriptions below are:
 
 MESSAGE_TYPE {device_id} [direction CLIENT<->SERVER]: Description of message.
 
-==== Scanner messages: ==== 
+==== Scanner messages ==== 
 * GET_STATUS {no device_id} [CLI->SVR]: Request scanner to return STATUS{scanner_id}.
 * STATUS{scanner_id} [SVR->CLI]: A status for the entire scanner, with a XML doc containing only root items (application, available probes, streams, current probe, streams.
 * STT/STP_STATUS{scanner_id} [CLI->SVR]: start/stop streaming of scanner status. Status is only sent when changed.
 * RTS_STATUS{scanner_id} [SVR->CLI]: reply when start/stop called
 
-Stream status messages:
+==== Stream status messages ==== 
 * GET_STATUS {no stream_id} [CLI->SVR]: Request scanner to return STATUS{stream_id}.
 * STATUS{stream_id} [SVR->CLI]: A status for the stream, with a XML doc containing properties for this stream only.
 * STT/STP_STATUS{stream_id} [CLI->SVR]: start/stop streaming of stream status. Status is only sent when changed.
 * RTS_STATUS{stream_id} [SVR->CLI]: reply when start/stop called
 
-Additional data data related to stream:
+==== Additional data data related to stream ==== 
 * GET_IMAGE{mask_id} [CLI->SVR]: get mask
 * IMAGE{mask_id} [SVR->CLI]: a mask image for the stream associated with mask_id.
 * GET_COLORT{colort_id} [CLI->SVR]: get color table
 * COLORT{colort_id} [SVR->CLI]: a color table for the stream associated with colort_id.
 
-Stream image messages:
+==== Stream image messages ==== 
 * IMAGE{stream_id} [SVR->CLI]: An image from the given stream, corresponding to the status given in STATUS{stream_id}.
 * STT/STP_IMAGE{stream_id} [CLI->SVR]: start/stop image streaming.
 * RTS_IMAGE{stream_id} [SVR->CLI]: reply when start/stop called
 
-Setting scanner state:
+==== Setting scanner state ==== 
 
 This might be implemented by sending a STATUS containing the modified state from client to server. TBD.
 
