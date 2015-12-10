@@ -7,11 +7,12 @@ Each DOM-element can contain a reserved extension element. Here custom propertie
 === Complete description of all properties for an ultrasound server: ===
 The following are properties for a server residing on an ultrasound scanner. The structure is given in pseudocode, but the intended format is XML. 
 
-Parameters are either required, optional or extension.
+Parameters are either required, optional or extension:
 * required: Defined by standard. Must be present in order to comply with standard.
 * optional: Defined by standard. Might be present, if available from scanner and implemented. 
 * extension: not part of the standard, but added by vendor.
 
+Properties:
 * Available_applications { list of names } (list of applications/presets available on the scanner)
 * Application_name { string } 
 * '''Available_Probes''' { device_id list } ( List of all probes currently attached to the scanner.)
