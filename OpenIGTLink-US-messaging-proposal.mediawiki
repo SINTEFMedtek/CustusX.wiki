@@ -1,22 +1,34 @@
+This page is part of [http://wiki.na-mic.org/Wiki/index.php/2016_Winter_Project_Week:TrackedUltrasoundStandardization].
+
+=== Status message format ===
+The status can be organized as a xml document, and can thus be embedded into any text field in any message. XML also provides an easy system for optional and extension parameters.
+Each DOM-element can contain a reserved extension element. Here custom properties can be added without interfering with the required/optional properties.
+
 === Complete description of all properties for an ultrasound server: ===
-* Available applications { list of names }
-* General parameters (required, optional, extended)
-* Application name
-* Available Probes { device_id list }
-* Available Streams (with/without lut): 
+The following are properties for a server residing on an ultrasound scanner. The structure is given in pseudocode, but the intended format is XML. 
+
+Parameters are either required, optional or extension.
+* required: Defined by standard. Must be present in order to comply with standard.
+* optional: Defined by standard. Might be present, if available from scanner and implemented. 
+* extension: not part of the standard, but added by vendor.
+
+* Available_applications { list of names } (list of applications/presets available on the scanner)
+* Application_name { string } 
+* Available_Probes { device_id list }
+* Available_Streams (with/without lut): (these are a )
 ** (Mask (A), for a given other stream)
 ** (Color table, for a given stream)
 ** Display, (RGB)
-** B-Mode (Gray)
-** B-Mode-Raw (Real)
-** Color-Doppler (RGB)
-** Color-Doppler-Velocity (Real)
-** Power-Doppler (RGB)
-** Elastography (RGB)
-** Elastography (Real)
-** R0
-** R1
-** RF
-** IQ
-** Probe: device_id,
-*** probe parameters: Name, Center freq, focus pt, pitch, geometry model..?, 
+** US_B-Mode (Gray)
+** US_B-Mode-Raw (Scalar)
+** US_Color-Doppler (RGB)
+** US_Color-Doppler-Velocity (Scalar)
+** US_Power-Doppler (RGB)
+** US_Elastography (RGB)
+** US_Elastography (Scalar)
+** US_R0 (Scalar)
+** US_R1 (Scalar)
+** US_RF (Scalar)
+** US_IQ (Complex)
+* Probe: device_id,
+** probe parameters: Name, Center freq, focus pt, pitch, geometry model..?, 
