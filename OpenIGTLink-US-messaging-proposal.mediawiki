@@ -67,7 +67,7 @@ The following must be controllable:
 The status can be organized as a xml document, and can thus be embedded into any text field in any message. XML also provides an easy system for optional and extension parameters.
 Each DOM-element can contain a reserved extension element. Here custom properties can be added without interfering with the required/optional properties.
 
-The existing STATUS message can be reused for this purpose, or a new similar message can be defined. Status messages are defined for the scanner as a whole, and for each specific stream.
+The existing STATUS message can be reused for this purpose, or a new similar message can be defined. Status messages are defined for the scanner as a whole, and for each specific stream. The status is sent per stream in order to reduce the amount of information in each message. Note: For each stream there are now ''two'' messages: STATUS and IMAGE.
 
 Scanner messages:
 * GET_STATUS {no device_id} [CLI->SVR]: Request scanner to return STATUS{scanner_id}.
@@ -86,6 +86,9 @@ Stream image messages:
 * STT/STP_IMAGE{stream_id} [CLI->SVR]: start/stop image streaming.
 * RTS_IMAGE{stream_id} [SVR->CLI]: reply when start/stop called
 
+Setting scanner state:
+
+This might be implemented by sending a STATUS containing the modified state from client to server. TBD.
 
 === Choices ===
 * By reusing existing messages, we only need to add STT/STP/RTS_STATUS for this to work. Alternative is to be more concise by adding new messages.
