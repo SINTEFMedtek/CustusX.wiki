@@ -13,8 +13,8 @@ Parameters are either required, optional or extension:
 * extension: not part of the standard, but added by vendor.
 
 Properties:
-* Available_applications { list of names } (list of applications/presets available on the scanner)
-* Application_name { name } 
+* '''Available_applications''' { list of names } (list of applications/presets available on the scanner)
+* '''Application_name''' { name } 
 * '''Available_Probes''' { device_id list } ( List of all probes currently attached to the scanner.)
 * '''Available_Streams''' { device_id list } (these are an exhaustive list of all stream types that can be of interest from a scanner. Only those supported by the scanner are given. The scalar variants contain raw data, while the RGB/Gray versions are suitable for direct screen display. LUTs can be available when using the raw variants.)
 ** Display, (RGB)
@@ -29,9 +29,9 @@ Properties:
 ** US_R1 (Scalar)
 ** US_RF (Scalar)
 ** US_IQ (Complex)
-* Probe: {device_id_0} (one probe entry for each probe)
+* '''Probe''': {device_id_0} (one probe entry for each probe)
 ** probe parameters: Name, Center freq, focus pt, pitch, geometry model..?, 
-* Stream: {device_id} (one stream entry for each stream)
+* '''Stream''': {device_id} (one stream entry for each stream)
 ** Image Format: {RGB, Gray, Complex, Scalar}. If Scalar, a color table might be available (in a separate field)
 ** Probe sector: (A description handling 2D/3D sector/curvilinear/linear probes. Handles most cases, mask handles the rest. TODO: add figure. )
 *** origin
