@@ -4,9 +4,9 @@ This page is part of [http://wiki.na-mic.org/Wiki/index.php/2016_Winter_Project_
 The following are properties for a server residing on an ultrasound scanner. The structure is given in pseudocode, but the intended format is XML. 
 
 Parameters are either required, optional or extension:
-* required: Defined by standard. Must be present in order to comply with standard.
-* optional: Defined by standard. Might be present, if available from scanner and implemented. 
-* extension: not part of the standard, but added by vendor.
+* '''required''': Defined by standard. Must be present in order to comply with standard.
+* '''optional''': Defined by standard. Might be present, if available from scanner and implemented. 
+* '''extension''': not part of the standard, but added by vendor.
 
 Properties:
 * '''Available_applications''' { list of names } (list of applications/presets available on the scanner)
