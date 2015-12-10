@@ -107,3 +107,7 @@ This might be implemented by sending a STATUS containing the modified state from
 
 === Todo ===
 * Consider tracking data vs. coordinate spaces.
+* define xml schema
+* define all properties exactly.
+* figure describing probe sector.
+* add gain?
