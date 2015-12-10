@@ -14,10 +14,8 @@ Parameters are either required, optional or extension.
 
 * Available_applications { list of names } (list of applications/presets available on the scanner)
 * Application_name { string } 
-* Available_Probes { device_id list }
-* Available_Streams (with/without lut): (these are a )
-** (Mask (A), for a given other stream)
-** (Color table, for a given stream)
+* '''Available_Probes''' { device_id list } ( List of all probes currently attached to the scanner.)
+* '''Available_Streams''' : (these are an exhaustive list of all stream types that can be of interest from a scanner. Only those supported by the scanner are given. The scalar variants contain raw data, while the RGB/Gray versions are suitable for direct screen display. LUTs can be available when using the raw variants.)
 ** Display, (RGB)
 ** US_B-Mode (Gray)
 ** US_B-Mode-Raw (Scalar)
