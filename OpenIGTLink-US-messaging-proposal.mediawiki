@@ -54,6 +54,10 @@ Properties:
 *** nyquist velocity
 *** packet size
 *** averaging window
+*** Gain
+*** clarity
+*** compounding
+*** persist
 ** extension parameters (same as optional, but user-defined, nonstandard)
 
 === Setting the scanner state ===
@@ -102,6 +106,8 @@ MESSAGE_TYPE {device_id} [direction CLIENT<->SERVER]: Description of message.
 
 This might be implemented by sending a STATUS containing the modified state from client to server. TBD.
 
+TODO: Server need a way to inform the client what properties are settable.
+
 === Choices ===
 * By reusing existing messages, we only need to add STT/STP/RTS_STATUS for this to work. Alternative is to be more concise by adding new messages.
 * Not added: Available range for all settable properties. Not easy to query on scanners, overkill.
@@ -110,6 +116,5 @@ This might be implemented by sending a STATUS containing the modified state from
 === Todo ===
 * Consider tracking data vs. coordinate spaces.
 * define xml schema
-* define all properties exactly.
+* define all properties exactly, ref to DICOM std where possible
 * figure describing probe sector.
-* add gain property?
