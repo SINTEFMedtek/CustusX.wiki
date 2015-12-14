@@ -25,8 +25,8 @@ Properties:
 ** US_Elastography (Scalar)
 ** US_R0 (Scalar)
 ** US_R1 (Scalar)
-** US_RF (Scalar)
 ** US_IQ (Complex)
+** US_RF (Scalar)
 * '''Probe''': {device_id_0} (one probe entry for each probe)
 ** probe parameters: Name, Center freq, focus pt, pitch, geometry model..?, 
 * '''Stream''': {device_id} (one stream entry for each stream)
@@ -47,18 +47,18 @@ Properties:
 *** mask {device_id, optional}: a device_id that can be used to GET an IMAGE containing a mask describing the sector.
 ** Color table {device_id, optional} If given, points to a device_id that can be used to GET a COLORT, can be applied on scalar image values.
 ** optional parameters (name-value pairs, specified by description and value def (unit etc) examples given)
-*** frequency
-*** harmonic {y/n}
+*** Gain
+*** Power
+*** frequency, send/receive (i.e. harmonic)
 *** focus points {array}
+** extension parameters (same as optional, but user-defined, nonstandard)
 *** pitch
-*** nyquist velocity
 *** packet size
 *** averaging window
-*** Gain
 *** clarity
 *** compounding
 *** persist
-** extension parameters (same as optional, but user-defined, nonstandard)
+*** nyquist velocity
 
 === Setting the scanner state ===
 The scanner can be controlled by sending a state from client to server on a format similar to the one given in the properties section. This requires that the client know the value range, e.g. the available probes in order to set a probe.
@@ -118,3 +118,7 @@ TODO: Server need a way to inform the client what properties are settable.
 * define xml schema
 * define all properties exactly, ref to DICOM std where possible
 * figure describing probe sector.
+* ECG, physiological data (e.g. respiration)
+* bi/triplane probe, slices from 3D probe: each stream have its own space - already handled
+* out-of-plane focus 
+* capabilities, specify what can be set, what happens if an inconsistent state is requested (suggestion: scanner does its best)
